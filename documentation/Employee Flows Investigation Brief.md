@@ -1,0 +1,62 @@
+# Employee Flows Investigation Brief
+
+## Purpose
+
+Build a baseline for how employees have entered, left and moved within the business since January 2022. Use it to identify where movement is concentrated, investigate what may explain it, and inform decisions about recruitment, onboarding, retention and workforce planning.
+
+The primary reporting levels are **Full Business, Business Unit and Country**. Report external flows alongside internal transfers. For example, a move between countries can reduce headcount in one country and increase it in another while the employee stays with the business.
+
+## Business questions
+
+| Question | Why it matters |
+|---|---|
+| Where is the workforce growing or shrinking? How much comes from external hiring and exits, and how much comes from internal transfers? | Shows where workforce capacity is changing and whether the response belongs in recruitment, retention or internal workforce planning. |
+| Where are both starts and exits high, even when net movement is close to zero? | Reveals recruitment and onboarding workload and possible loss of experience that net movement can hide. |
+| Are permanent new hires staying through their proposed 6 and 12 month milestones? Where are early departures concentrated? | Identifies where to investigate role expectations, hiring practices or onboarding. |
+| Which groups are leaving, at what tenure, and for what recorded reasons? | Helps distinguish planned contract completions from unexpected losses and identify where retention work could matter most. |
+| Are we losing a disproportionate share of Key Talent or employees with long service? What do Talent Reviews show about new hires with enough time to be assessed? | Helps prioritise capability and succession risks and identify questions for recruitment and development. |
+| Which patterns are persistent, seasonal or linked to a specific workforce change? | Helps decide what to monitor, where to investigate further and which measures could support a workforce goal. |
+
+Use the numbers to locate and quantify patterns. Where the explanation matters to a decision, follow up with relevant evidence such as workforce plans, known restructures, exit feedback or onboarding feedback. A recorded exit reason is one source of evidence about why someone left.
+
+## Measures, data requirements and dictionary status
+
+Use the **Eligible Headcount Employee** population for the core measures. It includes eligible regular and fixed-term employees and excludes contingent, casual and intern workers. Use effective dated Workday records where possible so historical events retain the Business Unit, Country and worker attributes relevant at the time. The dictionary confirms Business Unit via **FPA - Business Unit**. The Country field and attribution rule still need to be agreed for this investigation.
+
+| Area | Measures, grain and required data | Dictionary availability and confirmation |
+|---|---|---|
+| **Workforce position** | Month-end **Headcount** and **Actual FTE**, plus **Average Monthly Headcount** for turnover. Use employee status, employee type, organisational assignment, Contract FTE and long-term leave status. Headcount includes eligible employees on long-term leave. Actual FTE excludes them. | **Confirmed** in Headcount and FTE Management Data Definitions and Calculations. Average Monthly Headcount uses employee contributions of 1, 0.5 or 0 based on active status during the month. |
+| **External inflows, outflows and net movement** | At hire or termination event grain, report **Starters**, **New Hires**, voluntary and involuntary leavers, **Total Leavers** and **Net Movement**. Use Employee ID, employment spell, Hire Date, Termination Date, classification and organisational assignment. Net Movement is Starters minus Total Leavers. | **Confirmed.** Starters includes first-time hires and rehires. New Hires is first-time hires and excludes internal transfers, including international transfers. The separate **Rehire** definition requires confirmation for international transfers and secondments. A standalone **Hiring Rate** calculation was not located. |
+| **Turnover and termination categories** | Report monthly and Rolling 12 voluntary, involuntary and total turnover. Divide qualifying leavers by the corresponding Average Monthly Headcount denominator. For Rolling 12, divide the 12-month leaver count by the mean of the 12 monthly denominators. Break down counts by **Reason for termination** and show missing reasons. Examine natural fixed-term completions and early departures using the applicable agreed contract end date and ending records. | **Confirmed** for turnover, termination classifications, recorded reason and fixed-term outcome calculations. Mutual Separation is included in involuntary leavers. The **Regrettable termination** definition is confirmed for voluntary terminations. A separate regrettable rate or share would need an agreed denominator. A common reason grouping across countries also needs agreement. |
+| **Permanent new-hire retention** | One record per eligible first-time permanent hire per duration. Use Employee ID, Hire Date, employment type and organisation at hire, plus employment and termination history. Report **Permanent New Hires Assessed**, **Permanent New Hires Retained** and **New Hire Retention Rate** by qualifying month. Include people who left on or before their qualifying date in the assessed count. | **Confirmed** for the qualifying-date definitions, assessed and retained counts, and retained divided by assessed. **6 and 12 calendar months are proposed durations.** Agree the anniversary convention for dates without a direct match. Fixed-term milestone retention is outside the confirmed specification. |
+| **Age, gender and tenure** | Profile hires and leavers using age bands, with median or average age where useful. Use date of birth or historical age, the Workday reporting Gender field, and Continuous Service Date or historical Tenure. For leavers, show counts and shares by tenure band. Calculate within-group turnover only where a compatible workforce denominator is available. | **Confirmed** for **Age**, **Age Band**, **Gender**, **Tenure**, **Tenure Band** and **Composition Share** in their stated scopes. Age at hire or exit and tenure at exit are proposed event-based applications. The dictionary defines Tenure at period end. Agree the reference dates and band boundaries before building those views. |
+| **Talent and capability** | Profile leavers using the latest eligible Talent Review effective on or before exit. Compare them with a comparable workforce population. For hires, examine rating distribution around the 12-month milestone and show counts retained, eligible for review, rated, deliberately **Unrated**, and missing. Use employee-linked review history and effective dates. | **Confirmed** for **Talent Rating**, **Key Talent** and the distinction between Unrated and blank. The leaver profile and 12-month hire outcome are proposed analysis views. Agree rating eligibility, the assessment window and how to handle review cycles across groups. |
+| **Internal movement and local headcount change** | Track transfers in and out at the Business Unit and Country level using effective dated origin and destination assignments. Show promotions and lateral movements as companion measures. Reconcile opening to closing headcount using starters, leavers, net transfers and any other scope or data adjustments. | **Confirmed** for **Promotions**, **Lateral Movements** and their rates in their stated scopes. A general cross-unit or cross-country transfer calculation was not located. Agree how to identify internal moves that generate both hire and termination events, including secondments and legal entity changes. |
+
+### Data to obtain
+
+- **Monthly workforce snapshots** at employee by month grain, with eligibility, status, organisation, Country, headcount contribution and FTE inputs. Obtain opening balances where available for January 2022 reconciliation.
+- **Employment and assignment history** at event or employment spell grain, with a stable Employee ID, effective dates, hire and termination details, fixed-term contract dates, and origin and destination assignments. Include earlier employment or service dates where needed to distinguish first-time hires from rehires, calculate tenure or assess the first retention windows.
+- **Restricted employee attributes and Talent Review history** with the fields needed for analysis and the relevant effective dates. Report aggregate results. Apply the dictionary’s confirmed Business Unit headcount threshold of five for demographic and talent reporting, and agree how to handle small groups in Country and combined views.
+
+## Reporting periods and comparisons
+
+| View | Reporting period | Comparison |
+|---|---|---|
+| **Current state** | Headcount and Actual FTE at the latest complete month-end. Show latest-month flows and the latest complete Rolling 12 turnover and retention rates, with their windows labelled. | Previous month-end for workforce position, same month last year for monthly flows, and the equivalent Rolling 12 window ending a year earlier for rates. |
+| **Month** | Monthly series from **January 2022** through the latest complete month. Attribute hires and exits by event month and confirmed new-hire retention by qualifying month. | Previous month for recent change and same month last year for possible seasonality. Show assessed cohort size alongside retention. |
+| **Historical** | Show calendar-year totals, current YTD versus equivalent prior YTD where the measure supports it, and Rolling 12 trends where the full window is available. With uninterrupted monthly coverage from January 2022, the first full Rolling 12 window ends in December 2022. Retention may start later if earlier hire histories are unavailable. | Compare complete years and equivalent elapsed periods. Use historical ranges to judge whether a change is unusual. Annotate changes in scope, data coverage or workforce structure. |
+| **Full Business, Business Unit and Country** | Use matching eligibility, periods and assignment rules. Recalculate rates from the combined numerators and denominators at each level. | Compare local rates with Full Business and comparable peers. Show percentage-point gaps for rates and contribution to Full Business volumes for counts. Where a unit makes up a large share of Full Business, consider a benchmark excluding that unit. |
+
+Start with internal benchmarks. Use budget or forecast for Headcount or Actual FTE only where the comparison is available at a compatible level and the version is identified. Consider external turnover benchmarks if their population, period and definition match closely enough to support a decision.
+
+## Recommended delivery sequence
+
+1. **Establish the baseline.** Start with monthly Headcount, Actual FTE, Starters, leavers, Net Movement and turnover. The HR_Metrics mapping documents these at month, Business Unit and gender grain. Reconcile the Full Business and Business Unit results, check historical coverage, and establish the Country mapping.
+2. **Build the employee history views.** Add permanent new-hire retention, exit reasons and fixed-term outcomes, age and tenure profiles, and transfers. Check event classification, assignment at the relevant date, missing values and the completeness of each assessment window. Add Talent Review analysis once historical rating coverage and review timing are understood. The model mapping documents a regrettable terminations column, with no corresponding measure.
+3. **Turn findings into decisions.** Identify where movement is sustained or materially affects capacity, capability or recruitment workload. Record the follow-up evidence needed, the question the business should investigate and any credible baseline for a workforce goal.
+
+**Source basis.** The canonical HR Data and Metrics Dictionary supplies the business definitions, calculations and confirmation statuses. The HR_Metrics Dictionary Mapping supplies the documented model grain and mappings. Historical field coverage, Country reporting and actual results require separate validation.
+
+- [Canonical HR Data and Metrics Dictionary](<C:/Users/mitchej/Repositories/HR_Data_Dictionary/documentation/HR Data and Metrics Dictionary.md>)
+- [HR_Metrics Dictionary Mapping](<C:/Users/mitchej/Repositories/SM_HR_Metrics_Model/documentation/HR Metrics Dictionary Mapping.md>)
